@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KanbanFlow | Analytics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>KanbanFlow</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-th-large"></i> Boards</a>
+                    <a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                    <a href="analytics.html" class="active"><i class="fas fa-chart-bar"></i> Analytics</a>
+                    <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                
+                <div class="user-info">
+                    <div class="notification-badge" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-avatar" id="userBtn">JS</div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-title">
+                <h1>Project Analytics</h1>
+                <button class="btn btn-primary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+            </div>
+            
+            <p class="page-description">Track your team's performance, task completion rates, and productivity metrics.</p>
+            
+            <div class="analytics-container">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Tasks Completed</h3>
+                        <div class="stat-number" id="completedTasks">0</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i> 12% from last week
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>In Progress</h3>
+                        <div class="stat-number" id="inProgressTasks">0</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i> Same as last week
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Overdue Tasks</h3>
+                        <div class="stat-number" id="overdueTasks">0</div>
+                        <div class="stat-trend negative">
+                            <i class="fas fa-arrow-up"></i> 5% from last week
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Team Productivity</h3>
+                        <div class="stat-number" id="productivity">0%</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i> 8% from last week
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Task Status Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Tasks by Priority</h3>
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Weekly Completion Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Team Performance</h3>
+                    <div class="chart-container">
+                        <canvas id="teamChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                    <a href="#"><i class="fas fa-star"></i> Features</a>
+                    <a href="#"><i class="fas fa-tag"></i> Pricing</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
+                </div>
+                <p>&copy; 2023 KanbanFlow. All rights reserved. A modern tool for team collaboration and project management.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Analytics specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            AnalyticsApp.init();
+        });
+    </script>
+</body>
+</html>

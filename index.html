@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KanbanFlow | Boards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>KanbanFlow</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="active"><i class="fas fa-th-large"></i> Boards</a>
+                    <a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                    <a href="analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a>
+                    <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                
+                <div class="user-info">
+                    <div class="notification-badge" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-avatar" id="userBtn">JS</div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-title">
+                <h1>Website Redesign Project</h1>
+                <button class="btn btn-primary" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Add New Task
+                </button>
+            </div>
+            
+            <div class="kanban-container">
+                <!-- To Do Column -->
+                <div class="kanban-column">
+                    <div class="column-header todo">
+                        <span>To Do</span>
+                        <span class="task-count" id="todo-count">0</span>
+                    </div>
+                    <div class="tasks-container" id="todo-tasks">
+                        <!-- Task cards will be added here by JavaScript -->
+                    </div>
+                    <div class="add-task" data-status="To Do">
+                        <i class="fas fa-plus"></i> Add a task
+                    </div>
+                </div>
+                
+                <!-- In Progress Column -->
+                <div class="kanban-column">
+                    <div class="column-header in-progress">
+                        <span>In Progress</span>
+                        <span class="task-count" id="inprogress-count">0</span>
+                    </div>
+                    <div class="tasks-container" id="inprogress-tasks">
+                        <!-- Task cards will be added here by JavaScript -->
+                    </div>
+                    <div class="add-task" data-status="In Progress">
+                        <i class="fas fa-plus"></i> Add a task
+                    </div>
+                </div>
+                
+                <!-- Review Column -->
+                <div class="kanban-column">
+                    <div class="column-header review">
+                        <span>Review</span>
+                        <span class="task-count" id="review-count">0</span>
+                    </div>
+                    <div class="tasks-container" id="review-tasks">
+                        <!-- Task cards will be added here by JavaScript -->
+                    </div>
+                    <div class="add-task" data-status="Review">
+                        <i class="fas fa-plus"></i> Add a task
+                    </div>
+                </div>
+                
+                <!-- Done Column -->
+                <div class="kanban-column">
+                    <div class="column-header done">
+                        <span>Done</span>
+                        <span class="task-count" id="done-count">0</span>
+                    </div>
+                    <div class="tasks-container" id="done-tasks">
+                        <!-- Task cards will be added here by JavaScript -->
+                    </div>
+                    <div class="add-task" data-status="Done">
+                        <i class="fas fa-plus"></i> Add a task
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Task Form Side Panel -->
+        <div class="side-panel" id="taskPanel">
+            <div class="panel-header">
+                <h2 id="panelTitle">Create New Task</h2>
+                <button class="close-panel" id="closePanelBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="taskForm">
+                <input type="hidden" id="taskId" value="">
+                
+                <div class="form-group">
+                    <label for="taskTitle">Task Title *</label>
+                    <input type="text" id="taskTitle" class="form-control" placeholder="Enter task title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" class="form-control" rows="4" placeholder="Enter task description"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus" class="form-control">
+                            <option value="To Do">To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Review">Review</option>
+                            <option value="Done">Done</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" class="form-control">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskDeadline">Deadline</label>
+                    <input type="date" id="taskDeadline" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tags</label>
+                    <div class="tag-selector">
+                        <span class="tag tag-design" data-tag="Design">Design</span>
+                        <span class="tag tag-dev" data-tag="Development">Development</span>
+                        <span class="tag tag-bug" data-tag="Bug">Bug</span>
+                        <span class="tag tag-design" data-tag="UI">UI</span>
+                        <span class="tag tag-dev" data-tag="Backend">Backend</span>
+                    </div>
+                    <input type="hidden" id="selectedTags" value="[]">
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskAssignee">Assignee</label>
+                    <select id="taskAssignee" class="form-control">
+                        <option value="">Unassigned</option>
+                        <option value="John Smith">John Smith</option>
+                        <option value="Sarah Johnson">Sarah Johnson</option>
+                        <option value="Mike Chen">Mike Chen</option>
+                        <option value="Emma Davis">Emma Davis</option>
+                        <option value="Alex Wilson">Alex Wilson</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <button type="button" class="btn btn-danger" id="deleteTaskBtn" style="display: none;">
+                        <i class="fas fa-trash"></i> Delete Task
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Task
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                    <a href="#"><i class="fas fa-star"></i> Features</a>
+                    <a href="#"><i class="fas fa-tag"></i> Pricing</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
+                </div>
+                <p>&copy; 2023 KanbanFlow. All rights reserved. A modern tool for team collaboration and project management.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize the Kanban board
+        document.addEventListener('DOMContentLoaded', function() {
+            KanbanApp.init();
+        });
+    </script>
+</body>
+</html>

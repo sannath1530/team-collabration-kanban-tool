@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KanbanFlow | Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>KanbanFlow</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-th-large"></i> Boards</a>
+                    <a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                    <a href="analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a>
+                    <a href="settings.html" class="active"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                
+                <div class="user-info">
+                    <div class="notification-badge" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-avatar" id="userBtn">JS</div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-title">
+                <h1>Settings</h1>
+                <button class="btn btn-primary" id="saveSettingsBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+            
+            <p class="page-description">Configure your workspace, team settings, and personal preferences.</p>
+            
+            <div class="settings-container">
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="profile">Profile</button>
+                    <button class="settings-tab" data-tab="workspace">Workspace</button>
+                    <button class="settings-tab" data-tab="notifications">Notifications</button>
+                    <button class="settings-tab" data-tab="security">Security</button>
+                    <button class="settings-tab" data-tab="integrations">Integrations</button>
+                </div>
+                
+                <div class="settings-content">
+                    <!-- Profile Tab -->
+                    <div class="settings-pane active" id="profileTab">
+                        <h3>Profile Settings</h3>
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <div class="user-avatar large">JS</div>
+                                <button class="btn btn-secondary btn-sm">Change Avatar</button>
+                            </div>
+                        </div>
+                        
+                        <form id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-control" value="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-control" value="Smith">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" value="john.smith@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="role">Role</label>
+                                <select id="role" class="form-control">
+                                    <option value="manager">Project Manager</option>
+                                    <option value="developer">Developer</option>
+                                    <option value="designer">Designer</option>
+                                    <option value="qa">QA Tester</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" class="form-control" rows="3" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Workspace Tab -->
+                    <div class="settings-pane" id="workspaceTab">
+                        <h3>Workspace Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="workspaceName">Workspace Name</label>
+                            <input type="text" id="workspaceName" class="form-control" value="Website Redesign Team">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timezone">Timezone</label>
+                            <select id="timezone" class="form-control">
+                                <option value="est">Eastern Time (ET)</option>
+                                <option value="cst">Central Time (CT)</option>
+                                <option value="mst">Mountain Time (MT)</option>
+                                <option value="pst" selected>Pacific Time (PT)</option>
+                                <option value="gmt">GMT</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dateFormat">Date Format</label>
+                            <select id="dateFormat" class="form-control">
+                                <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="weekStart">Week Starts On</label>
+                            <select id="weekStart" class="form-control">
+                                <option value="sunday">Sunday</option>
+                                <option value="monday" selected>Monday</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showWeekends" checked>
+                                <span>Show weekends on calendar</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Tab -->
+                    <div class="settings-pane" id="notificationsTab">
+                        <h3>Notification Preferences</h3>
+                        
+                        <div class="notification-group">
+                            <h4>Email Notifications</h4>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="emailTaskAssign" checked>
+                                    <span>Task assigned to me</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="emailTaskUpdate" checked>
+                                    <span>Task updates</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="emailDeadline" checked>
+                                    <span>Deadline reminders</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="emailWeeklyReport">
+                                    <span>Weekly progress report</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-group">
+                            <h4>In-app Notifications</h4>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="inappMention" checked>
+                                    <span>When I'm mentioned</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="inappComment" checked>
+                                    <span>New comments on my tasks</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Tab -->
+                    <div class="settings-pane" id="securityTab">
+                        <h3>Security Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-control" placeholder="Enter current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="twoFactorAuth">
+                                <span>Enable two-factor authentication</span>
+                            </label>
+                        </div>
+                        
+                        <div class="security-info">
+                            <h4>Active Sessions</h4>
+                            <div class="session-item">
+                                <div>
+                                    <strong>Chrome on Windows</strong>
+                                    <p>Last active: Just now</p>
+                                </div>
+                                <button class="btn btn-danger btn-sm">Revoke</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Integrations Tab -->
+                    <div class="settings-pane" id="integrationsTab">
+                        <h3>Integrations</h3>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon">
+                                <i class="fab fa-slack"></i>
+                            </div>
+                            <div class="integration-content">
+                                <h4>Slack</h4>
+                                <p>Get notifications in your Slack channels</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Connect</button>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon">
+                                <i class="fab fa-google-drive"></i>
+                            </div>
+                            <div class="integration-content">
+                                <h4>Google Drive</h4>
+                                <p>Attach files directly from Google Drive</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Connect</button>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="integration-content">
+                                <h4>GitHub</h4>
+                                <p>Link tasks to GitHub issues and pull requests</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Connected</button>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="integration-content">
+                                <h4>Email</h4>
+                                <p>Create tasks via email</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Configured</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                    <a href="#"><i class="fas fa-star"></i> Features</a>
+                    <a href="#"><i class="fas fa-tag"></i> Pricing</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
+                </div>
+                <p>&copy; 2023 KanbanFlow. All rights reserved. A modern tool for team collaboration and project management.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Settings specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            SettingsApp.init();
+        });
+    </script>
+</body>
+</html>
